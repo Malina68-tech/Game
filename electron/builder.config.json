@@ -1,0 +1,45 @@
+{
+  "appId": "com.svetoch.game",
+  "productName": "SVETOCH",
+  "asar": true,
+  "directories": {
+    "output": "release"
+  },
+  "extraMetadata": {
+    "main": "electron/main.cjs"
+  },
+  "files": [
+    "electron/main.cjs",
+    "electron/icon.ico",
+    "dist/**/*",
+    "public/pwa-512x512.png",
+    "!node_modules/**/*"
+  ],
+  "win": {
+    "executableName": "SVETOCH",
+    "icon": "electron/icon.ico",
+    "target": [
+      {
+        "target": "dir",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ]
+  },
+  "portable": {
+    "artifactName": "SVETOCH-Portable-x64.exe"
+  },
+  "mac": {
+    "target": ["dmg"],
+    "icon": "public/pwa-512x512.png",
+    "category": "public.app-category.games"
+  },
+  "linux": {
+    "target": ["AppImage"],
+    "icon": "public/pwa-512x512.png",
+    "category": "Game"
+  }
+}

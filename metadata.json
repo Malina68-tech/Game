@@ -1,0 +1,6 @@
+{
+  "name": "СВЕТОЧ",
+  "description": "2D-экшен roguelike на HTML5 Canvas: защищайте затонувшую оранжерею силой лампады, уклоняйтесь рывком со вспышкой и собирайте реликвии.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

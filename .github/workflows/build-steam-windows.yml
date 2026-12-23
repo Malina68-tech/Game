@@ -1,0 +1,48 @@
+name: Build Steam Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build web bundle with relative paths for Electron
+        run: npx vite build --base=./
+
+      - name: Install Electron & electron-builder
+        run: npm install --no-save electron electron-builder
+
+      - name: Build Windows Steam & Portable executables
+        run: npx electron-builder --config electron/builder.config.json --win --x64 --publish never
+
+      - name: Upload SteamPipe unpacked folder (SVETOCH.exe)
+        uses: actions/upload-artifact@v4
+        with:
+          name: SVETOCH-Steam-Win64
+          path: release/win-unpacked/
+          retention-days: 30
+
+      - name: Upload Portable EXE for testing
+        uses: actions/upload-artifact@v4
+        with:
+          name: SVETOCH-Portable-x64
+          path: release/SVETOCH-Portable-x64.exe
+          retention-days: 30

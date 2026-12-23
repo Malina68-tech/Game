@@ -1,0 +1,12 @@
+"AppBuild"
+{
+	"AppID" "YOUR_STEAM_APP_ID"
+	"Desc" "SVETOCH 1.0 Windows x64"
+	"BuildOutput" "output"
+	"ContentRoot" "..\\release\\win-unpacked"
+	"SetLive" ""
+	"Depots"
+	{
+		"YOUR_WINDOWS_DEPOT_ID" "depot_build_win.vdf"
+	}
+}
