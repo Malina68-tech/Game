@@ -12,9 +12,9 @@
 ## Вариант Б. Локальная сборка на вашем Windows-ПК
 В корне проекта выполните:
 ```bash
-npm install
+npm install --legacy-peer-deps
 npx vite build --base=./
-npm install --no-save electron electron-builder
+npm install --legacy-peer-deps --no-save electron electron-builder
 npx electron-builder --config electron/builder.config.json --win --x64 --publish never
 ```
 Готовые файлы появятся в:

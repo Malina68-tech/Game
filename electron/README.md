@@ -10,9 +10,9 @@
 
 ## Способ 3. Локальная сборка на вашем ПК
 ```bash
-npm install
+npm install --legacy-peer-deps
 npx vite build --base=./
-npm install --no-save electron electron-builder
+npm install --legacy-peer-deps --no-save electron electron-builder
 npx electron-builder --config electron/builder.config.json --win --x64 --publish never
 ```
 

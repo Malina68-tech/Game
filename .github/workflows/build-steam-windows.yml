@@ -11,6 +11,8 @@ on:
 jobs:
   build-windows:
     runs-on: windows-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -21,13 +23,13 @@ jobs:
           node-version: 22
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Build web bundle with relative paths for Electron
         run: npx vite build --base=./
 
       - name: Install Electron & electron-builder
-        run: npm install --no-save electron electron-builder
+        run: npm install --legacy-peer-deps --no-save electron electron-builder
 
       - name: Build Windows Steam & Portable executables
         run: npx electron-builder --config electron/builder.config.json --win --x64 --publish never
